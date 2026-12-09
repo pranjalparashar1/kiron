@@ -109,7 +109,7 @@ Top bar with the brand only. "Pick your quiz", then, only while some question is
 
 ### Build your own (`#build`)
 Back button, heading "Build your own" (library heading style), and two numbered steps (orange 34px circles):
-1. **Give your AI the Kiron prompt**, a muted "Attach what you read.", and a full-width primary **Share prompt**. It opens the iPhone share sheet, where the AI apps are. It reads **Copy prompt** where sharing isn't possible.
+1. **Give your AI the Kiron prompt**, a muted "Attach what you read.", and a full-width primary **Get prompt**. A tap turns it, in place, into **Copy to clipboard** (primary, a "Prompt copied" toast) and **Share prompt** (the iPhone share sheet, where the AI apps are). Where sharing isn't possible it reads **Copy prompt** and just copies (1.9.1).
 2. **Bring the quiz back**, a full-width primary **Paste quiz** (the iPhone's own Paste bubble asks first), and a quiet ghost **Open a file** (.md, .txt, .json).
 
 If the clipboard can't be read, a paste box and "Bring it in" appear under the steps. If the quiz can't be read, a calm grey box (surface2, never red) shows one sentence and **Copy a note for your AI**, which copies every problem for the AI to fix. A quiz that reads well is saved and opens straight on its quiz home with the toast "Quiz ready". Bringing the same quiz in again replaces it, and its progress carries over. The old `#import` and `#make` lead here.
@@ -240,7 +240,7 @@ Curves and lengths in use (reuse these rather than inventing new ones):
 ## 8. Copy
 
 - Short, plain, warm. Sentence case. One line wherever possible.
-- Words in use: "Pick your quiz", "Start", "Continue", "Keep going", "Revisit", "Revisit what you missed", "Do the ones you left", "Round done", "End of quiz.", "Jump to a part", "All quizzes", "Hint", "Check", "Next", "Finish", "Done", "Full answer", "N in a row", "longest yet", "Build your own", "Share prompt", "Paste quiz", "Open a file", "Quiz ready".
+- Words in use: "Pick your quiz", "Start", "Continue", "Keep going", "Revisit", "Revisit what you missed", "Do the ones you left", "Round done", "End of quiz.", "Jump to a part", "All quizzes", "Hint", "Check", "Next", "Finish", "Done", "Full answer", "N in a row", "longest yet", "Build your own", "Get prompt", "Copy to clipboard", "Share prompt", "Paste quiz", "Open a file", "Quiz ready".
 - Never: wrong, failed, incorrect, score, %, "N of M", "X questions left".
 - Quiz content: prompts under 25 words; 4 options of similar length, wrong ones from real confusions; one-line why under 30 words; every question has a hint. Full format in `QUIZ_FORMAT.md`.
 

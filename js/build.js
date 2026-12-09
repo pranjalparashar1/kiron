@@ -1,6 +1,7 @@
 /* Kiron 1.7: "Build your own" (#build). Anyone turns what they read into a Kiron quiz with their own AI app, no
    account and no server: give the AI Kiron's prompt, bring back what it makes. Two steps, phone-native:
-   1. Share the prompt (the iPhone's share sheet goes straight to ChatGPT, Claude or Gemini; Copy where there is none).
+   1. Get the prompt: copy it, or share it (the iPhone's share sheet goes straight to ChatGPT, Claude or Gemini).
+      Where there is no share sheet, the one button just copies.
    2. Paste the quiz (the iPhone's own Paste bubble), or open the .md file the AI made.
    The quiz is saved on this device and opens at once. app.js imports this module (and with it parser.js and prompt.js)
    only when the screen is opened, so a normal launch never loads them. */
@@ -18,13 +19,22 @@ async function copy(text, done) {
   catch (e) { toast("Couldn't copy here. Try again in Safari."); return false; }
 }
 
-// Share where the phone can (the AI apps sit in the share sheet); copy where it can't. Cancelling the sheet is fine.
+// Kiron 1.9.1: share where the phone can (the AI apps sit in the share sheet); copy if sharing fails. Cancelling is fine.
 async function sharePrompt() {
-  if (navigator.share) {
-    try { await navigator.share({ text: PROMPT }); return; }
-    catch (e) { if (e && e.name === "AbortError") return; }
-  }
+  try { await navigator.share({ text: PROMPT }); return; }
+  catch (e) { if (e && e.name === "AbortError") return; }
   copy(PROMPT, "Prompt copied");
+}
+const copyPrompt = () => copy(PROMPT, "Prompt copied");
+
+// Kiron 1.9.1: "Get prompt" opens into its two ways, in place: copy, or share. Each is its own tap, so the phone
+// still counts it as the person's own (clipboard and share sheet both need that).
+function getPrompt() {
+  const b = $("#b-share");
+  b.outerHTML = `<button class="btn primary" id="b-copy" type="button">Copy to clipboard</button>
+        <button class="btn" id="b-send" type="button">Share prompt</button>`;
+  $("#b-copy").onclick = copyPrompt;
+  $("#b-send").onclick = sharePrompt;
 }
 
 function render(appApi) {
@@ -35,14 +45,14 @@ function render(appApi) {
     <h1 class="pick">Build your own</h1>
     <ol class="steps">
       <li><div><b>Give your AI the Kiron prompt</b><span>Attach what you read.</span>
-        <button class="btn primary" id="b-share" type="button">${canShare ? "Share prompt" : "Copy prompt"}</button></div></li>
+        <button class="btn primary" id="b-share" type="button">${canShare ? "Get prompt" : "Copy prompt"}</button></div></li>
       <li><div><b>Bring the quiz back</b>
         <button class="btn primary" id="b-paste" type="button">Paste quiz</button>
         <label class="btn ghost file-btn" for="b-file">Open a file<input type="file" id="b-file" accept=".md,.markdown,.txt,.json,text/markdown,text/plain,application/json"></label></div></li>
     </ol>
     <div id="b-out" aria-live="polite"></div>
   </main>`;
-  $("#b-share").onclick = sharePrompt;
+  $("#b-share").onclick = canShare ? getPrompt : copyPrompt;
   $("#b-paste").onclick = paste;
   $("#b-file").onchange = e => {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
