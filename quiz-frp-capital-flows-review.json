@@ -1,0 +1,1287 @@
+{
+ "format": "study-buddy-quiz",
+ "version": 2,
+ "id": "institutional-capital-flows-frp-review",
+ "title": "Institutional Capital Flows & Market Volatility (Deep Panel Prep)",
+ "source": "FRP_Review_2_Ananya (1).pdf (Ananya Singh, LBSIM)",
+ "purpose": "Defend terminology, literature attribution, econometric methodology, data verification, and project progress during a mid-term FRP review panel Q&A.",
+ "sections": [
+  {
+   "id": "context-terms",
+   "title": "Core Concepts, Terminology & Problem Context",
+   "ref": "pp. 2-6",
+   "questions": [
+    {
+     "id": "term-1",
+     "type": "single",
+     "difficulty": 1,
+     "diagnostic": true,
+     "prompt": "Why might the historic link between FPI flows and Indian market volatility have weakened?",
+     "hint": "Think about who now accounts for more than half of institutional purchases.",
+     "options": [
+      "Steady DII inflows via mutual funds and SIPs may absorb FPI selling",
+      "Foreign portfolio investors are legally capped from selling during crashes",
+      "Retail investors stopped trading derivatives after 2021",
+      "Indian equity returns no longer respond to global interest rates"
+     ],
+     "correct": 0,
+     "answer": "DII share of institutional purchases rose from 39% in 2017 to over 54% by January 2026, potentially cushioning FPI shocks.",
+     "ref": "pp. 2-3",
+     "probes": {
+      "1": {
+       "prompt": "Does the report attribute the shift to regulatory caps on FPI selling or to rising domestic buying?",
+       "options": [
+        "Rising domestic buying",
+        "Regulatory caps on FPIs"
+       ],
+       "correct": 0,
+       "why": "The mechanism is domestic capital absorption, not legal restrictions. Try the question again."
+      },
+      "3": {
+       "prompt": "Does the study assume global push factors like US yields no longer matter?",
+       "options": [
+        "Yes, they are ignored",
+        "No, they are included as controls"
+       ],
+       "correct": 1,
+       "why": "Global push factors still matter and are explicitly controlled for. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "term-2",
+     "type": "single",
+     "difficulty": 1,
+     "prompt": "How does the report define feedback trading (momentum) among foreign investors?",
+     "hint": "Think about how investors react to past price movements.",
+     "options": [
+      "Buying after prices rise and selling after they fall, with persistent flows",
+      "Buying exclusively when domestic mutual funds are selling",
+      "Holding stocks passively for ten years regardless of returns",
+      "Trading only on central bank interest rate announcements"
+     ],
+     "correct": 0,
+     "answer": "Feedback trading (Froot et al., 2001) means foreign investors buy after price rises and sell after falls, with flows persisting over time.",
+     "ref": "p. 2",
+     "probes": {
+      "1": {
+       "prompt": "Is feedback trading defined by reacting to past returns or by mirroring DIIs?",
+       "options": [
+        "Reacting to past returns",
+        "Mirroring DIIs"
+       ],
+       "correct": 0,
+       "why": "Momentum exists when returns or flows correlate with past returns. Try the question again."
+      },
+      "2": {
+       "prompt": "Does trend-chasing describe passive buy-and-hold investing?",
+       "options": [
+        "No, it is active reaction to recent trends",
+        "Yes, it is passive holding"
+       ],
+       "correct": 0,
+       "why": "Feedback traders actively chase recent price trends. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "term-3",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "In the push-pull view (Griffin et al., 2004), what drives daily flows into emerging markets?",
+     "hint": "Separate domestic factors from external global factors.",
+     "options": [
+      "Both local returns (pull) and returns abroad (push), though effects fade within days",
+      "Only domestic GDP growth, with zero effect from foreign markets",
+      "Only US Federal Reserve speeches, lasting for several years",
+      "Only domestic retail SIP inflows into mutual funds"
+     ],
+     "correct": 0,
+     "answer": "Daily cross-border flows respond to both local returns (pull) and foreign returns (push), with effects disappearing within days.",
+     "ref": "p. 2",
+     "probes": {
+      "1": {
+       "prompt": "Why does the term 'push-pull' have two words?",
+       "options": [
+        "Push = external/abroad; Pull = local/domestic",
+        "Both words refer to domestic GDP"
+       ],
+       "correct": 0,
+       "why": "Push factors come from abroad while pull factors are local. Try the question again."
+      },
+      "2": {
+       "prompt": "How long do Griffin et al. (2004) say these daily push-pull effects last?",
+       "options": [
+        "They disappear within days",
+        "They last for several years"
+       ],
+       "correct": 0,
+       "why": "The report notes these daily effects disappear within days. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "term-4",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "How does implied volatility (India VIX) differ from realised volatility in this study?",
+     "hint": "Compare forward-looking option prices with backward-looking return variance.",
+     "options": [
+      "Implied volatility is forward-looking from option prices; realised volatility is estimated via GARCH",
+      "Implied volatility is calculated from past Nifty returns; realised volatility comes from options",
+      "Implied volatility measures DII risk; realised volatility measures FPI risk",
+      "Implied volatility is only available monthly; realised volatility is daily"
+     ],
+     "correct": 0,
+     "answer": "Implied volatility (India VIX) is forward-looking and derived from option prices, while realised volatility is conditional variance estimated by GARCH.",
+     "ref": "pp. 3, 6",
+     "probes": {
+      "1": {
+       "prompt": "Which volatility measure looks forward in time using market-traded derivative prices?",
+       "options": [
+        "Implied volatility (India VIX)",
+        "Realised volatility (GARCH)"
+       ],
+       "correct": 0,
+       "why": "Option prices embed forward-looking expectations, which is implied volatility. Try the question again."
+      },
+      "3": {
+       "prompt": "At what frequency is India VIX collected from NSE in your data plan?",
+       "options": [
+        "Daily close",
+        "Monthly close"
+       ],
+       "correct": 0,
+       "why": "India VIX is collected daily from 2012 onward. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "term-5",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What is a structural break in econometrics, and why does it matter for this study?",
+     "hint": "Think about what happens to regression parameters when a market regime changes.",
+     "options": [
+      "An unexpected change in model parameters over time that causes forecasting errors if ignored",
+      "A missing trading day caused by an NSE public holiday",
+      "A temporary one-day spike in stock returns during earnings season",
+      "A software error when merging NSDL and FRED datasets"
+     ],
+     "correct": 0,
+     "answer": "A structural break is an unexpected shift in regression parameters over time; ignoring it leads to forecasting errors and unreliable models.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Is a structural break a data-cleaning issue (holidays) or a change in economic relationships?",
+       "options": [
+        "A change in economic relationships/parameters",
+        "A missing holiday observation"
+       ],
+       "correct": 0,
+       "why": "Holidays are handled during alignment; structural breaks reflect regime shifts. Try the question again."
+      },
+      "2": {
+       "prompt": "Does a one-day earnings spike permanently change regression parameters?",
+       "options": [
+        "No, it is a short-lived outlier",
+        "Yes, it shifts parameters permanently"
+       ],
+       "correct": 0,
+       "why": "A structural break is a sustained parameter shift, like DII dominance. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Why not just pick a visual break date like 2020 instead of running Bai–Perron?",
+      "options": [
+       "Bai–Perron dates the break objectively from the data",
+       "Visual guessing is more accurate than econometric tests"
+      ],
+      "correct": 0,
+      "why": "Formal Bai–Perron testing avoids subjective bias and detects multiple unknown break dates."
+     }
+    },
+    {
+     "id": "term-6",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What is volatility clustering, and which model family is designed to capture it?",
+     "hint": "Think about how periods of calm and turbulence group together in financial time series.",
+     "options": [
+      "Periods of large swings grouped together, interspersed with calm; modelled by ARCH/GARCH",
+      "Stocks in the same sector moving together; modelled by OLS",
+      "Institutional investors trading on the same day; modelled by Pearson correlation",
+      "Exchange rates staying fixed for a decade; modelled by unit root tests"
+     ],
+     "correct": 0,
+     "answer": "Volatility clustering means turbulent swings and calm periods clump together over time, which is why ARCH/GARCH models are used.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Does ordinary least squares (OLS) assume constant variance or time-varying variance?",
+       "options": [
+        "Constant variance (homoskedasticity)",
+        "Time-varying variance"
+       ],
+       "correct": 0,
+       "why": "Financial time series have time-varying variance, requiring ARCH/GARCH. Try the question again."
+      },
+      "2": {
+       "prompt": "Does volatility clustering describe investor herding or the time-series pattern of variance?",
+       "options": [
+        "The time-series pattern of variance",
+        "Investor herding"
+       ],
+       "correct": 0,
+       "why": "Clustering refers to variance grouping into volatile and calm regimes over time. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? If volatility didn't cluster in Nifty returns, would GARCH still be necessary?",
+      "options": [
+       "No, simpler constant-variance models would suffice",
+       "Yes, GARCH is required even with constant variance"
+      ],
+      "correct": 0,
+      "why": "GARCH is specifically justified by time-varying conditional heteroskedasticity (clustering)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lit-who",
+   "title": "Literature Review: Who Found What?",
+   "ref": "pp. 2-3",
+   "questions": [
+    {
+     "id": "who-1",
+     "type": "single",
+     "difficulty": 1,
+     "diagnostic": true,
+     "prompt": "How do early Indian studies (Mukherjee et al., 2002; Batra, 2003) differ from later ones (Dhingra et al., 2016)?",
+     "hint": "Compare whether FIIs were seen as destabilizing early on versus later.",
+     "options": [
+      "Early studies found domestic returns led FIIs with no destabilization; later studies found FII selling jolts volatility",
+      "Early studies found FIIs crashed the market; later studies found FIIs had zero impact",
+      "Early studies used GJR-GARCH; later studies only used simple averages",
+      "Early studies focused on DIIs; later studies ignored DIIs completely"
+     ],
+     "correct": 0,
+     "answer": "Early work (1999–2002) found returns drove FIIs without destabilization; later volatility models showed FII selling jolts Nifty volatility.",
+     "ref": "pp. 2-3",
+     "probes": {
+      "1": {
+       "prompt": "What did Mukherjee et al. (2002) conclude about direction of influence in 1999–2002?",
+       "options": [
+        "Indian returns drove FII flows",
+        "FII flows crashed Indian returns"
+       ],
+       "correct": 0,
+       "why": "Early studies found the domestic market led foreign money. Try the question again."
+      },
+      "3": {
+       "prompt": "Did later studies add DIIs to the picture or ignore them?",
+       "options": [
+        "Added DIIs to the picture",
+        "Ignored DIIs completely"
+       ],
+       "correct": 0,
+       "why": "A newer line of research (2020–2026) specifically adds DIIs. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "who-2",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "What key lesson does Choe et al. (1999) offer from Korea's 1997 crisis?",
+     "hint": "Separate herding behaviour from destabilizing prices.",
+     "options": [
+      "Foreign investors showed herding and trend-chasing, but did not push prices away from fundamentals",
+      "Foreign investors caused the 1997 Korean crisis by short-selling banks",
+      "Domestic retail investors completely absorbed foreign outflows in Korea",
+      "Feedback trading only occurs in developed markets, never emerging markets"
+     ],
+     "correct": 0,
+     "answer": "Choe et al. (1999) proved that feedback trading and herding by foreigners do not automatically destabilize market prices.",
+     "ref": "p. 2",
+     "probes": {
+      "1": {
+       "prompt": "Does the report say Choe et al. (1999) found evidence of destabilization?",
+       "options": [
+        "No evidence of destabilization",
+        "Strong evidence of destabilization"
+       ],
+       "correct": 0,
+       "why": "The report cites Choe et al. precisely to show herding does not automatically mean destabilization. Try the question again."
+      },
+      "3": {
+       "prompt": "Was Korea in 1997 an emerging market experiencing foreign trend-chasing?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 0,
+       "why": "Foreign investors clearly showed herding in Korea. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "who-3",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "What did Acharya et al. (2022) find about positive versus negative foreign flow shocks on Indian stock prices?",
+     "hint": "Compare permanent versus temporary price effects.",
+     "options": [
+      "Positive shocks raise prices permanently, while negative shocks cause partly temporary falls",
+      "Negative shocks cause permanent crashes, while positive shocks fade in one day",
+      "Both positive and negative shocks have purely temporary effects",
+      "Flow shocks only affected prices before COVID-19, not during it"
+     ],
+     "correct": 0,
+     "answer": "Acharya et al. (2022) found positive flow shocks permanently lift prices, negative shocks cause partly temporary falls, and both were starker during COVID-19.",
+     "ref": "p. 3",
+     "probes": {
+      "1": {
+       "prompt": "Which type of shock caused permanent price increases in Acharya et al. (2022)?",
+       "options": [
+        "Positive flow shocks",
+        "Negative flow shocks"
+       ],
+       "correct": 0,
+       "why": "Positive shocks raised prices permanently; negative shocks were partly temporary. Try the question again."
+      },
+      "3": {
+       "prompt": "Were these price effects weaker or starker during the COVID-19 pandemic?",
+       "options": [
+        "Starker during COVID-19",
+        "Absent during COVID-19"
+       ],
+       "correct": 0,
+       "why": "Both effects were starker during COVID-19, and Prabheesh (2021, 2023) found FPIs Granger-caused returns then. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "who-4",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "How does Chhimwal & Bapat (2020) say unexpected DII flows affect volatility across market segments?",
+     "hint": "Contrast large/mid-caps with small-caps.",
+     "options": [
+      "They dampen FPI-driven volatility in large and mid-caps, but raise volatility in small-caps",
+      "They dampen volatility across all three market-cap segments equally",
+      "They raise volatility in large-caps, but stabilize small-caps",
+      "They only affect implied volatility and never realised volatility"
+     ],
+     "correct": 0,
+     "answer": "Using a TGARCH model, Chhimwal & Bapat (2020) showed unexpected DII flows cushion large/mid-caps but raise small-cap volatility.",
+     "ref": "p. 3",
+     "probes": {
+      "1": {
+       "prompt": "Why does your study plan to test Nifty Midcap 150 and Smallcap 250 separately from Nifty 50?",
+       "options": [
+        "Because flow effects differ by cap segment",
+        "Because Nifty 50 lacks daily data"
+       ],
+       "correct": 0,
+       "why": "Segment differences are a core reason for Objective 5. Try the question again."
+      },
+      "2": {
+       "prompt": "In thinner, less liquid small-cap stocks, do large domestic inflows usually calm or amplify price swings?",
+       "options": [
+        "Calm price swings",
+        "Amplify price swings"
+       ],
+       "correct": 1,
+       "why": "In small-caps, DII flows themselves raise volatility. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? How does your GJR-GARCH model extend Chhimwal & Bapat (2020)?",
+      "options": [
+       "Adds post-2021 data, DII buy-sell asymmetry, and global controls",
+       "Uses the exact same pre-2020 sample with no new variables"
+      ],
+      "correct": 0,
+      "why": "Your study extends their TGARCH framework with post-2021 data, DII asymmetry, regime breaks, and global controls."
+     }
+    },
+    {
+     "id": "who-5",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What did Aggarwal et al. (2022) find when testing the DII cushion idea between 2015 and 2019?",
+     "hint": "Compare 2015–2018 (high domestic inflows) with 2019 (strong foreign inflows).",
+     "options": [
+      "Foreign flows had no significant volatility effect in 2015–2018, but the effect returned in 2019",
+      "Foreign flows permanently stopped affecting volatility after 2015",
+      "Domestic inflows raised volatility during 2015–2018",
+      "Foreign flows only mattered during 2015–2018 and vanished in 2019"
+     ],
+     "correct": 0,
+     "answer": "Aggarwal et al. (2022) showed FPI volatility effects vanished when DII inflows dominated (2015–2018) and returned when FPIs surged in 2019.",
+     "ref": "p. 3",
+     "probes": {
+      "1": {
+       "prompt": "What happened from 2019 onward when foreign inflows became strong again?",
+       "options": [
+        "The foreign volatility effect returned",
+        "It stayed permanently gone"
+       ],
+       "correct": 0,
+       "why": "The effect returned in 2019, showing it depends on relative flow dominance. Try the question again."
+      },
+      "2": {
+       "prompt": "Did Aggarwal et al. (2022) find support for or against the DII cushion idea in 2015–2018?",
+       "options": [
+        "Support for the cushion idea",
+        "Evidence against it"
+       ],
+       "correct": 0,
+       "why": "They provide the most direct prior test supporting the cushion idea. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? If Aggarwal et al. (2022) already tested the cushion, why is your study still needed?",
+      "options": [
+       "They did not test post-2021 data or run a formal structural break test",
+       "Their study was about Korea, not India"
+      ],
+      "correct": 0,
+      "why": "Your study extends through Oct 2026 and formally tests for a structural break via Bai–Perron."
+     }
+    },
+    {
+     "id": "who-6",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "In Maheshwari & Naik (2026), what are the SENSEX correlations and key risk warning?",
+     "hint": "Recall the signs of DII vs. FII correlations and the concern about SIPs.",
+     "options": [
+      "DII r = 0.686, FII r = -0.365; warning that SIP-led calm could prove brittle if retail inflows stop",
+      "FII r = 0.686, DII r = -0.365; warning that FPIs are leaving India permanently",
+      "Both correlate at r = 0.54; warning that mutual funds are over-regulated",
+      "DII r = 0.39, FII r = 0.54; warning that small-caps are illiquid"
+     ],
+     "correct": 0,
+     "answer": "Maheshwari & Naik (2026) report DII r = 0.686 and FII r = -0.365 with SENSEX, warning that SIP-driven calm may be brittle if retail inflows halt.",
+     "ref": "p. 3",
+     "probes": {
+      "1": {
+       "prompt": "Which investor group holds the positive correlation (+0.686) with the SENSEX?",
+       "options": [
+        "DIIs",
+        "FIIs"
+       ],
+       "correct": 0,
+       "why": "DIIs are positively correlated (+0.686) while FIIs are negatively correlated (-0.365). Try the question again."
+      },
+      "3": {
+       "prompt": "What do the numbers 39% and 54% actually measure in Maheshwari & Naik (2026)?",
+       "options": [
+        "DII share of total institutional purchases (2017 vs. Jan 2026)",
+        "Correlations with the SENSEX"
+       ],
+       "correct": 0,
+       "why": "39% and 54% are purchase shares, not correlation coefficients. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "who-7",
+     "type": "single",
+     "difficulty": 4,
+     "prompt": "Why does the literature disagree on causality between institutional flows and the Indian market?",
+     "hint": "Compare studies using realised market returns against studies using India VIX.",
+     "options": [
+      "Markets often lead flows in realised returns, whereas flows Granger-cause expected volatility (India VIX)",
+      "Every study before 2015 used wrong formulas for log returns",
+      "NSE and BSE report opposite directions for institutional flows",
+      "Granger causality only works for DIIs and fails for FPIs"
+     ],
+     "correct": 0,
+     "answer": "Vardhan & Sinha (2016) and Maheshwari & Naik (2026) find markets lead flows, while De & Chakrabarty (2016) and Sharma et al. (2023) find flows drive India VIX.",
+     "ref": "p. 3",
+     "probes": {
+      "1": {
+       "prompt": "Does the report blame formula errors, or the difference between realised returns and implied volatility?",
+       "options": [
+        "Realised returns vs. implied volatility",
+        "Formula errors"
+       ],
+       "correct": 0,
+       "why": "The contradiction comes from measuring realised returns versus forward-looking India VIX. Try the question again."
+      },
+      "3": {
+       "prompt": "Did Sharma et al. (2023) successfully find one-way Granger causality from FII flows to India VIX?",
+       "options": [
+        "Yes, for 2012–2021",
+        "No, the test failed"
+       ],
+       "correct": 0,
+       "why": "Sharma et al. confirmed one-way causality from FII flows to India VIX. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? If a panelist asks why you include both GARCH variance and India VIX, what is your strongest answer?",
+      "options": [
+       "To separate backward-looking realised risk from forward-looking expected volatility",
+       "Because one of them might have missing data"
+      ],
+      "correct": 0,
+      "why": "Including both directly resolves the causality split found in prior literature."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gaps-hyp",
+   "title": "Research Gaps, Objectives & Hypotheses",
+   "ref": "pp. 4-5",
+   "questions": [
+    {
+     "id": "gap-1",
+     "type": "multi",
+     "difficulty": 2,
+     "diagnostic": true,
+     "prompt": "Which of these are among the four research gaps identified in the report? Pick all that apply.",
+     "hint": "Recall joint modelling, regime shifts, asymmetry, and global factors.",
+     "options": [
+      "Few post-2021 daily studies model FPI and DII flows jointly in one volatility model",
+      "No formal structural break test for the DII-dominant regime",
+      "Buy-versus-sell volatility asymmetry is untested for DIIs",
+      "Global push factors like US VIX are often omitted in Indian studies",
+      "Lack of primary survey data on retail investor sentiment"
+     ],
+     "correct": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "answer": "The four gaps are dated joint modelling, untested regime shifts, unknown DII asymmetry, and omitted global controls; the study uses secondary data only.",
+     "ref": "p. 4"
+    },
+    {
+     "id": "gap-2",
+     "type": "single",
+     "difficulty": 1,
+     "prompt": "In the conceptual framework, what role does the market regime (pre- vs. post-DII shift) play?",
+     "hint": "Does it directly cause returns, or does it change the strength of another link?",
+     "options": [
+      "A moderator that may alter the strength of the flow-volatility link",
+      "The primary dependent outcome variable",
+      "A global push factor sourced from FRED",
+      "An instrumental variable replacing daily FPI flows"
+     ],
+     "correct": 0,
+     "answer": "Market regime acts as a moderating factor expected to weaken the FPI-volatility relationship after DIIs become dominant.",
+     "ref": "p. 4",
+     "probes": {
+      "1": {
+       "prompt": "What are the two dependent outcome variables in the conceptual framework?",
+       "options": [
+        "Realised volatility and India VIX",
+        "Market regime and USD/INR"
+       ],
+       "correct": 0,
+       "why": "Volatility measures are the outcomes, not the regime itself. Try the question again."
+      },
+      "2": {
+       "prompt": "Which variables are the global push controls sourced from FRED?",
+       "options": [
+        "US VIX and US 10-year yield",
+        "Pre- and post-DII regime dummies"
+       ],
+       "correct": 0,
+       "why": "The regime shift is a domestic structural change, not a FRED series. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "gap-3",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "What does Hypothesis 1 (H1) state, and which studies anchor it?",
+     "hint": "Focus on implied volatility (India VIX) and one-way causality.",
+     "options": [
+      "Net FPI flows Granger-cause India VIX (De & Chakrabarty, 2016; Sharma et al., 2023)",
+      "India VIX Granger-causes net DII flows (Mukherjee et al., 2002)",
+      "Net FPI flows have zero effect on India VIX (Batra, 2003)",
+      "US 10-year yields Granger-cause Nifty Smallcap 250 (Bansal, 2021)"
+     ],
+     "correct": 0,
+     "answer": "H1 predicts that net FPI flows Granger-cause India VIX, grounded in De & Chakrabarty (2016) and Sharma et al. (2023).",
+     "ref": "p. 5",
+     "probes": {
+      "1": {
+       "prompt": "Did De & Chakrabarty (2016) find that India VIX drives flows, or that flows drive India VIX?",
+       "options": [
+        "Flows influence implied volatility (India VIX)",
+        "India VIX drives FII flows"
+       ],
+       "correct": 0,
+       "why": "Causality runs from flows to India VIX, not the reverse. Try the question again."
+      },
+      "2": {
+       "prompt": "Did Sharma et al. (2023) confirm one-way causality from FII flows to India VIX?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "correct": 0,
+       "why": "Sharma et al. confirmed one-way causality, which directly motivates H1. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "gap-4",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What does Hypothesis 2 (H2) predict about FPI buying versus selling?",
+     "hint": "Think about asymmetric shock responses in equity markets.",
+     "options": [
+      "Net FPI selling raises conditional volatility more than net FPI buying lowers it",
+      "Net FPI buying raises conditional volatility more than net FPI selling",
+      "FPI buying and selling have identical magnitudes on conditional volatility",
+      "FPI selling only affects small-cap volatility, not Nifty 50"
+     ],
+     "correct": 0,
+     "answer": "H2 predicts asymmetric FPI impact—selling jolts conditional volatility more strongly than buying calms it (Chhimwal & Bapat, 2020; Dhingra et al., 2016).",
+     "ref": "p. 5",
+     "probes": {
+      "1": {
+       "prompt": "In Dhingra et al. (2016) and Chhimwal & Bapat (2020), which direction of FPI flow jolted Nifty volatility most?",
+       "options": [
+        "FPI selling / outflows",
+        "FPI buying / inflows"
+       ],
+       "correct": 0,
+       "why": "Prior Indian evidence shows outflows increase volatility more than inflows. Try the question again."
+      },
+      "2": {
+       "prompt": "Why does the study split net flows into separate positive and negative series?",
+       "options": [
+        "To test for asymmetry between buying and selling",
+        "To prove buying and selling are always equal"
+       ],
+       "correct": 0,
+       "why": "Splitting the series specifically tests whether selling hurts more than buying helps. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? What if a panelist asks why you don't have a separate hypothesis for DII asymmetry?",
+      "options": [
+       "Note it is explicitly tested under Objective 3 and Gap 3",
+       "Say DII asymmetry is not tested in the model"
+      ],
+      "correct": 0,
+      "why": "Objective 3 explicitly tests selling vs. buying asymmetry for both FPIs and DIIs in the GJR-GARCH variance equation."
+     }
+    },
+    {
+     "id": "gap-5",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "How do Hypothesis 3 (H3) and Objective 5 connect in the study design?",
+     "hint": "Think about large-cap versus mid-cap and small-cap indices.",
+     "options": [
+      "H3 predicts DIIs reduce large-cap volatility but not small-caps; Obj 5 compares Nifty 50, Midcap 150, and Smallcap 250",
+      "H3 predicts DIIs only trade Nifty 50; Obj 5 excludes mid-caps and small-caps",
+      "H3 predicts small-caps are less volatile than large-caps; Obj 5 tests monthly returns",
+      "H3 predicts FPIs only buy small-caps; Obj 5 compares NSE and BSE"
+     ],
+     "correct": 0,
+     "answer": "H3 (from Chhimwal & Bapat, 2020) tests whether DIIs calm large-caps but not small-caps, operationalised by Objective 5 across three Nifty tiers.",
+     "ref": "pp. 5-6",
+     "probes": {
+      "1": {
+       "prompt": "Which three Nifty indices are included in your Variables table?",
+       "options": [
+        "Nifty 50, Nifty Midcap 150, Nifty Smallcap 250",
+        "Nifty 50 only"
+       ],
+       "correct": 0,
+       "why": "All three cap-tier indices are included to test Objective 5. Try the question again."
+      },
+      "3": {
+       "prompt": "Does the study compare NSE and BSE, or market-cap segments within NSE?",
+       "options": [
+        "Market-cap segments within NSE",
+        "NSE vs. BSE"
+       ],
+       "correct": 0,
+       "why": "The scope is the NSE equity cash market across three cap tiers. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Why might DII flows fail to calm small-cap volatility?",
+      "options": [
+       "Small-caps have thinner liquidity, so concentrated domestic flows move prices sharply",
+       "DIIs are legally banned from buying small-cap stocks"
+      ],
+      "correct": 0,
+      "why": "Lower liquidity in small-caps means heavy domestic buying or selling can amplify price swings."
+     }
+    },
+    {
+     "id": "gap-6",
+     "type": "single",
+     "difficulty": 4,
+     "prompt": "What does Hypothesis 4 (H4) test, and what if the Bai–Perron test finds no structural break?",
+     "hint": "Think about scientific integrity when a hypothesis is not supported.",
+     "options": [
+      "H4 tests if FPI volatility impact shrinks post-DII shift; if no break exists, reject H4 and report stability",
+      "H4 tests if DIIs stopped buying after 2020; if no break exists, delete 2012–2018 data",
+      "H4 tests if India VIX fell to zero; if no break exists, drop GARCH",
+      "H4 tests if USD/INR drives Nifty; if no break exists, pick an arbitrary break date"
+     ],
+     "correct": 0,
+     "answer": "H4 tests whether FPI volatility effects weakened in the DII-dominant regime; finding no break is a valid empirical result requiring honest rejection of H4.",
+     "ref": "pp. 5-6",
+     "probes": {
+      "1": {
+       "prompt": "Should a researcher delete data or alter dates to force a hypothesis to be significant?",
+       "options": [
+        "No, report the empirical finding honestly",
+        "Yes, to make H4 significant"
+       ],
+       "correct": 0,
+       "why": "Data-driven break testing prevents p-hacking; reporting stability is valid. Try the question again."
+      },
+      "3": {
+       "prompt": "Does H4 focus on USD/INR or on the FPI-volatility link across DII regimes?",
+       "options": [
+        "FPI-volatility link across DII regimes",
+        "USD/INR driving Nifty"
+       ],
+       "correct": 0,
+       "why": "USD/INR is a control variable; H4 tests the DII-dominant regime shift. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? What if a panelist asks whether you could still check a known milestone year like 2020 even without an endogenous break?",
+      "options": [
+       "Yes, as a secondary robustness check, clearly distinguished from Bai–Perron",
+       "No, never run robustness checks"
+      ],
+      "correct": 0,
+      "why": "Running a transparent robustness check around COVID/SIP surge is good practice as long as it is labelled clearly."
+     }
+    }
+   ]
+  },
+  {
+   "id": "econ-meth",
+   "title": "Econometric Methodology & Verification",
+   "ref": "pp. 5-6",
+   "questions": [
+    {
+     "id": "meth-1",
+     "type": "single",
+     "difficulty": 1,
+     "diagnostic": true,
+     "prompt": "Why does the study's daily sample period begin on 2 January 2012?",
+     "hint": "Think about data availability and alignment with recent literature.",
+     "options": [
+      "India VIX and daily flow data were well established by then, matching Sharma et al. (2023)",
+      "NSE was founded in January 2012",
+      "Mutual fund SIPs were legally introduced in 2012",
+      "FRED only began publishing US 10-year yields in 2012"
+     ],
+     "correct": 0,
+     "answer": "Both India VIX and daily institutional flow series are reliable from 2012, and this aligns with Sharma et al. (2023).",
+     "ref": "p. 5",
+     "probes": {
+      "2": {
+       "prompt": "Is the 2012 start date justified by SIP legislation or by data availability?",
+       "options": [
+        "Data availability for VIX and flows",
+        "New SIP legislation"
+       ],
+       "correct": 0,
+       "why": "The report cites established India VIX and daily flow data. Try the question again."
+      },
+      "3": {
+       "prompt": "Which Indian market series—rather than US yields—determines the 2012 start date?",
+       "options": [
+        "India VIX and daily institutional flows",
+        "CBOE VIX"
+       ],
+       "correct": 0,
+       "why": "US data goes back decades; the binding constraint is Indian daily data. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "meth-2",
+     "type": "order",
+     "difficulty": 2,
+     "prompt": "Put the study's five econometric stages in the exact order planned in the report.",
+     "hint": "Start with stationarity/breaks, then causality, then variance modelling, then regimes and cap tiers.",
+     "items": [
+      "Pre-tests: descriptives, ADF/PP unit roots, and Bai-Perron structural breaks",
+      "Causality: VAR with Granger, Toda-Yamamoto tests, and impulse responses",
+      "Volatility effects: GJR-GARCH(1,1) with buy/sell flows and global controls",
+      "Regime comparison: re-estimate models pre- and post-break with regime interaction",
+      "Segments: repeat the volatility model for Nifty Midcap 150 and Smallcap 250"
+     ],
+     "answer": "The pipeline moves logically from data diagnostics to causality, asymmetric volatility, regime shifts, and market-cap segments.",
+     "ref": "p. 6"
+    },
+    {
+     "id": "meth-3",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "Why will daily FPI and DII flows (in Rs crore) be scaled by market cap or standardised, and split into positive/negative series?",
+     "hint": "Two transformations solve two different problems: market growth and asymmetry.",
+     "options": [
+      "Scaling makes 2012 and 2026 comparable; splitting into positive/negative tests buy-sell asymmetry",
+      "Scaling converts INR to USD; splitting removes negative numbers from Excel",
+      "Scaling removes holidays; splitting separates NSE from BSE",
+      "Scaling calculates log returns; splitting creates India VIX"
+     ],
+     "correct": 0,
+     "answer": "Scaling ensures comparability across 15 years of market growth, while splitting positive and negative flows enables testing buying vs. selling asymmetry.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "How does the study account for exchange-rate movements?",
+       "options": [
+        "By adding USD/INR as a control variable",
+        "By converting all flows to USD"
+       ],
+       "correct": 0,
+       "why": "USD/INR is a separate RBI control variable; scaling addresses market growth. Try the question again."
+      },
+      "2": {
+       "prompt": "Does splitting flows into positive and negative series have anything to do with holidays?",
+       "options": [
+        "No, it tests buy vs. sell asymmetry",
+        "Yes, it removes holidays"
+       ],
+       "correct": 0,
+       "why": "Splitting positive and negative flows specifically tests H2 and Objective 3. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "meth-4",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What distinct purposes do ADF/Phillips–Perron tests and Bai–Perron (2003) serve in Stage 1 (Pre-tests)?",
+     "hint": "Separate stationarity checking from regime-shift dating.",
+     "options": [
+      "ADF/PP check stationarity (unit roots); Bai–Perron dates multiple structural breaks",
+      "ADF/PP date structural breaks; Bai–Perron checks stationarity",
+      "Both tests measure correlation between FPIs and DIIs",
+      "Both tests estimate conditional volatility directly"
+     ],
+     "correct": 0,
+     "answer": "ADF and Phillips–Perron test for unit roots (stationarity), whereas Bai–Perron (2003) identifies multiple structural break dates.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Which test is a classic unit root test for stationarity?",
+       "options": [
+        "Augmented Dickey–Fuller (ADF) and Phillips–Perron",
+        "Bai–Perron (2003)"
+       ],
+       "correct": 0,
+       "why": "ADF and PP test stationarity; Bai–Perron tests for structural breaks. Try the question again."
+      },
+      "3": {
+       "prompt": "Which stage estimates conditional volatility?",
+       "options": [
+        "Stage 3 (GJR-GARCH)",
+        "Stage 1 (Pre-tests)"
+       ],
+       "correct": 0,
+       "why": "Stage 1 is purely diagnostic pre-testing before VAR and GARCH. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Why run both ADF and Phillips–Perron instead of just ADF?",
+      "options": [
+       "PP is non-parametric and confirms stationarity robustness against serial correlation",
+       "PP is only for monthly data while ADF is for daily data"
+      ],
+      "correct": 0,
+      "why": "Using both ADF and PP cross-validates stationarity under different error-structure assumptions."
+     }
+    },
+    {
+     "id": "meth-5",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "In Stage 2 (Causality), why include Toda–Yamamoto (1995) and impulse response functions alongside VAR?",
+     "hint": "Think about mixed integration orders and tracing shocks over time.",
+     "options": [
+      "Toda–Yamamoto handles possibly integrated series validly; impulse responses trace shock dynamics over time",
+      "Toda–Yamamoto replaces GARCH; impulse responses calculate descriptive means",
+      "Toda–Yamamoto removes global controls; impulse responses test unit roots",
+      "Both are only used to download data from NSDL"
+     ],
+     "correct": 0,
+     "answer": "Toda–Yamamoto (1995) allows valid VAR causality inference with possibly integrated series, and impulse responses show how shocks propagate over days.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Does Toda–Yamamoto belong to the VAR causality framework or the GARCH volatility framework?",
+       "options": [
+        "VAR causality framework",
+        "GARCH volatility framework"
+       ],
+       "correct": 0,
+       "why": "Toda–Yamamoto is a VAR causality test, following Dhingra et al. (2016) and Sharma et al. (2023). Try the question again."
+      },
+      "2": {
+       "prompt": "What do impulse response functions (IRFs) actually show?",
+       "options": [
+        "How a shock to one variable affects another over subsequent days",
+        "Whether a series has a unit root"
+       ],
+       "correct": 0,
+       "why": "IRFs trace the dynamic response of returns or VIX to a flow shock. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? What if a panelist asks which variables enter your VAR system?",
+      "options": [
+       "Institutional flows, market returns, and India VIX",
+       "Only Nifty 50 closing prices"
+      ],
+      "correct": 0,
+      "why": "The report specifies fitting a VAR of flows, returns, and India VIX."
+     }
+    },
+    {
+     "id": "meth-6",
+     "type": "single",
+     "difficulty": 4,
+     "prompt": "Why does the study use a GJR-GARCH(1,1) model (Glosten et al., 1993) instead of a standard GARCH(1,1) (Bollerslev, 1986)?",
+     "hint": "Think about Hypothesis 2 and asymmetric responses to negative shocks.",
+     "options": [
+      "To capture asymmetric volatility where negative shocks and selling raise variance more than positive shocks",
+      "Because standard GARCH cannot include exogenous control variables",
+      "To test Granger causality without needing a VAR model",
+      "Because GJR-GARCH does not require stationary return series"
+     ],
+     "correct": 0,
+     "answer": "GJR-GARCH(1,1) models asymmetric volatility clustering and extends Chhimwal & Bapat (2020) by adding FPI/DII buy-sell splits and global controls.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Can exogenous variables be added to a standard GARCH variance equation?",
+       "options": [
+        "Yes, they can",
+        "No, never"
+       ],
+       "correct": 0,
+       "why": "The unique advantage of GJR-GARCH is capturing asymmetry, not just adding controls. Try the question again."
+      },
+      "2": {
+       "prompt": "Which model in your pipeline tests the direction of causality?",
+       "options": [
+        "VAR with Granger / Toda-Yamamoto",
+        "GJR-GARCH(1,1)"
+       ],
+       "correct": 0,
+       "why": "VAR handles causality; GJR-GARCH models conditional variance. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Where in the GJR-GARCH(1,1) model do FPI/DII flows and global controls enter?",
+      "options": [
+       "In the variance equation",
+       "Only in the descriptive statistics table"
+      ],
+      "correct": 0,
+      "why": "The report explicitly places FPI and DII buying/selling and global controls in the variance equation."
+     }
+    },
+    {
+     "id": "meth-7",
+     "type": "single",
+     "difficulty": 4,
+     "prompt": "How does Stage 4 (Regime comparison) formally test whether flow effects changed after the break date?",
+     "hint": "Look at both sub-sample estimation and interaction terms.",
+     "options": [
+      "Re-estimating VAR and GJR-GARCH pre- and post-break, plus adding a regime indicator interaction",
+      "Simply comparing the average Nifty 50 price in 2012 versus 2026",
+      "Dropping all post-break observations from the dataset",
+      "Replacing FPI flows with CBOE VIX after the break date"
+     ],
+     "correct": 0,
+     "answer": "Models 2 and 3 are re-estimated before and after the break date, with an interaction on a regime indicator to test coefficient changes.",
+     "ref": "p. 6",
+     "probes": {
+      "1": {
+       "prompt": "Does comparing average index prices tell you whether the flow-volatility coefficient changed?",
+       "options": [
+        "No, you need to re-estimate the models and test interaction terms",
+        "Yes, average prices are enough"
+       ],
+       "correct": 0,
+       "why": "Regime comparison requires re-estimating VAR/GARCH and testing regime interactions. Try the question again."
+      },
+      "2": {
+       "prompt": "If you dropped post-break observations, could you compare pre- vs. post-DII dominance?",
+       "options": [
+        "No, you need both regimes",
+        "Yes"
+       ],
+       "correct": 0,
+       "why": "Both pre-break and post-break periods are needed to test H4. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Why use a regime interaction term in addition to split-sample re-estimation?",
+      "options": [
+       "The interaction term formally tests whether the difference between regimes is statistically significant",
+       "Split-sample estimation cannot be run in econometric software"
+      ],
+      "correct": 0,
+      "why": "Eyeballing two sub-sample coefficients isn't enough; an interaction term tests if their difference is statistically significant."
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan-def",
+   "title": "Data Plan, Progress Evaluation & Panel Defense",
+   "ref": "pp. 2, 5-7",
+   "questions": [
+    {
+     "id": "def-1",
+     "type": "multi",
+     "difficulty": 1,
+     "diagnostic": true,
+     "prompt": "Which three pieces of work are reported as complete since Review 1? Pick all that apply.",
+     "hint": "Think about literature, design, and the data plan.",
+     "options": [
+      "Consolidated literature review covering 17 verified empirical studies and 4 method sources",
+      "Fixed quantitative time-series research design (Jan 2012–Oct 2026, VAR + GJR-GARCH)",
+      "Tentatively completed data plan with sources, variables, and download schedule",
+      "Final GJR-GARCH estimation and hypothesis acceptance results"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "answer": "Literature consolidation (21 sources), fixed econometric design, and the data plan are complete; data collection and estimation are next.",
+     "ref": "p. 2"
+    },
+    {
+     "id": "def-2",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "Which pairing of variables to public data sources is 100% accurate according to your report?",
+     "hint": "Check NSDL, NSE, FRED, and RBI DBIE.",
+     "options": [
+      "FPI flows (NSDL); FII/DII cash, Nifty & India VIX (NSE); CBOE VIX & US 10Y (FRED); USD/INR (RBI DBIE)",
+      "FPI flows (FRED); Nifty & India VIX (RBI DBIE); USD/INR (NSDL); US 10Y (NSE)",
+      "All seven datasets are downloaded exclusively from Bloomberg Terminal",
+      "FPI and DII flows (SEBI); India VIX (FRED); USD/INR (NSE)"
+     ],
+     "correct": 0,
+     "answer": "All sources are public and free: NSDL (FPI), NSE (FII/DII, indices, India VIX), FRED (CBOE VIX, US 10Y), and RBI DBIE (USD/INR).",
+     "ref": "pp. 5-7",
+     "probes": {
+      "1": {
+       "prompt": "Where does the USD/INR reference rate come from?",
+       "options": [
+        "RBI DBIE",
+        "NSDL"
+       ],
+       "correct": 0,
+       "why": "RBI DBIE provides the USD/INR reference rate; NSDL provides FPI flows. Try the question again."
+      },
+      "2": {
+       "prompt": "Does your data plan rely on paid Bloomberg terminals or free public sources?",
+       "options": [
+        "Free public sources",
+        "Paid Bloomberg terminals"
+       ],
+       "correct": 0,
+       "why": "The report emphasizes that all sources are public and free. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "def-3",
+     "type": "single",
+     "difficulty": 2,
+     "prompt": "How should you respond if the panel evaluates your current progress and asks why data collection isn't finished yet?",
+     "hint": "Cite your concrete schedule from Nov 27 to Dec 10 and what is already locked in.",
+     "options": [
+      "Be transparent: design and all 7 free sources are locked in, with download, cleaning, and pre-tests scheduled immediately",
+      "Claim the full GARCH results are done but left on another laptop",
+      "Say secondary data takes six months to collect via surveys",
+      "Blame NSDL and FRED for charging high subscription fees"
+     ],
+     "correct": 0,
+     "answer": "Transparency is key: all 7 public sources are mapped, with download (Nov 27–30), cleaning/alignment (Dec 1–4), and pre-tests (Dec 5–7) scheduled.",
+     "ref": "p. 7",
+     "probes": {
+      "1": {
+       "prompt": "Does the Progress Review 2 report explicitly state that data collection has not started yet?",
+       "options": [
+        "Yes, it states this openly",
+        "No, it claims results are finished"
+       ],
+       "correct": 0,
+       "why": "The panel already has your report; transparency backed by a clear schedule builds credibility. Try the question again."
+      },
+      "3": {
+       "prompt": "Do NSDL or FRED charge fees for these datasets?",
+       "options": [
+        "No, they are public and free",
+        "Yes, high fees"
+       ],
+       "correct": 0,
+       "why": "All seven sources are public and free. Try the question again."
+      }
+     }
+    },
+    {
+     "id": "def-4",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What is the contingency plan if NSE's daily FII/DII archive does not reach back to 2012?",
+     "hint": "Think about alternative Indian regulatory sources mentioned in the risk note.",
+     "options": [
+      "Use NSDL for FPI flows and monthly SEBI mutual fund data for earlier DII flows, noting the limitation",
+      "Shorten the entire study to start in 2022",
+      "Drop DIIs from the study and analyse FPIs alone",
+      "Impute missing 2012–2018 DII flows using CBOE VIX"
+     ],
+     "correct": 0,
+     "answer": "If NSE archives fall short, the study will pair NSDL FPI data with monthly SEBI mutual fund data for earlier years and document the limitation.",
+     "ref": "p. 7",
+     "probes": {
+      "1": {
+       "prompt": "If you started in 2022, could you test the pre- vs. post-DII regime shift?",
+       "options": [
+        "No, you would lose the pre-shift baseline",
+        "Yes, 2022 is early enough"
+       ],
+       "correct": 0,
+       "why": "You need pre-shift years to test H4, so a fallback source is much better. Try the question again."
+      },
+      "2": {
+       "prompt": "Would dropping DIIs still address the core research question?",
+       "options": [
+        "No, the DII cushion is central to the study",
+        "Yes, DIIs are optional"
+       ],
+       "correct": 0,
+       "why": "DII cushioning is the heart of the study. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? What limitation does using SEBI mutual fund data as a DII proxy introduce?",
+      "options": [
+       "It is monthly and excludes non-MF DIIs like insurers, banks, and pension funds",
+       "It has no limitations at all"
+      ],
+      "correct": 0,
+      "why": "Mutual funds are only one component of DIIs and monthly frequency loses daily granularity, which must be noted."
+     }
+    },
+    {
+     "id": "def-5",
+     "type": "single",
+     "difficulty": 3,
+     "prompt": "What is the key conceptual limitation of Granger causality that you should acknowledge to the panel?",
+     "hint": "Distinguish forecasting from true cause and effect.",
+     "options": [
+      "It tests whether X forecasts Y, rather than proving X structurally causes Y",
+      "It only works on cross-sectional survey data",
+      "It cannot be used with daily financial returns",
+      "It requires at least 50 years of monthly observations"
+     ],
+     "correct": 0,
+     "answer": "Granger causality establishes predictive precedence (forecasting), not true structural causation.",
+     "ref": "pp. 6-7",
+     "probes": {
+      "1": {
+       "prompt": "Is Granger causality designed for time-series data or cross-sectional surveys?",
+       "options": [
+        "Time-series data",
+        "Cross-sectional surveys"
+       ],
+       "correct": 0,
+       "why": "It is a classic time-series test; its limit is causal interpretation. Try the question again."
+      },
+      "2": {
+       "prompt": "Did Dhingra et al. (2016) and Sharma et al. (2023) apply Granger causality to daily Indian data?",
+       "options": [
+        "Yes, they did",
+        "No, only annual data"
+       ],
+       "correct": 0,
+       "why": "It works well on daily data, but only measures forecasting power. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? If a panelist asks why you still run Granger tests despite this limit, what is the best reply?",
+      "options": [
+       "Predictive precedence still reveals lead-lag dynamics across flows and VIX",
+       "Say Granger tests actually prove causation if p < 0.01"
+      ],
+      "correct": 0,
+      "why": "Lead-lag forecasting is valuable for risk management, even without structural causal proof."
+     }
+    },
+    {
+     "id": "def-6",
+     "type": "single",
+     "difficulty": 4,
+     "prompt": "Besides Granger limits, which two data-level limitations does the report highlight, and how can you partially verify results?",
+     "hint": "Think about provisional NSE figures, investor aggregation, and your planned robustness check.",
+     "options": [
+      "Daily NSE flows are provisional and aggregate totals blur sub-groups; verify with the monthly series robustness check",
+      "NSDL data is unpublished and Nifty 50 excludes banks; verify by surveying brokers",
+      "RBI DBIE rates are weekly and India VIX is unaudited; verify using BSE Sensex",
+      "FRED data is in euros and mutual funds don't report; verify by dropping global controls"
+     ],
+     "correct": 0,
+     "answer": "Daily NSE data are provisional and aggregate totals mask differences across MFs, insurers, banks, and pensions; a monthly series serves as a robustness check.",
+     "ref": "pp. 5-6",
+     "probes": {
+      "1": {
+       "prompt": "Is NSDL FPI Monitor a public data source in your plan?",
+       "options": [
+        "Yes, it is public and free",
+        "No, it is unpublished"
+       ],
+       "correct": 0,
+       "why": "NSDL is public; the actual issues are provisional NSE figures and aggregation. Try the question again."
+      },
+      "2": {
+       "prompt": "What frequency is the USD/INR reference rate from RBI DBIE?",
+       "options": [
+        "Daily",
+        "Weekly"
+       ],
+       "correct": 0,
+       "why": "RBI DBIE provides daily reference rates. Try the question again."
+      }
+     },
+     "devilsAdvocate": {
+      "prompt": "Are you sure? Why might aligning US (FRED) and Indian (NSE) daily data require special care during Dec 1–4 cleaning?",
+      "options": [
+       "Different national holidays and time zones require careful trading-day alignment",
+       "US and Indian stock markets always have identical holidays"
+      ],
+      "correct": 0,
+      "why": "Aligning trading days and handling mismatched US/Indian holidays is essential to prevent spurious lags in VAR and GARCH."
+     }
+    }
+   ]
+  }
+ ]
+}

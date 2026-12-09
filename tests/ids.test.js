@@ -15,8 +15,9 @@ const ids = z => { const out = []; eachQ(z, (qq, id) => out.push(id)); return ou
 test("questions without an id keep their place-ids (format v1)", () => {
   assert.deepEqual(ids(quiz([q(undefined, "A?"), q(undefined, "B?")])), ["s0q0", "s0q1"]);
   for (const f of JSON.parse(read("quizzes.json")).quizzes) {
-    const z = validateQuiz(JSON.parse(read(f))).quiz;
-    ids(z).forEach(id => assert.match(id, /^s\d+q\d+$/, f));
+    const raw = JSON.parse(read(f)), z = validateQuiz(raw).quiz;
+    const own = raw.sections.some(s => s.questions.some(x => x.id !== undefined));
+    if (!own) ids(z).forEach(id => assert.match(id, /^s\d+q\d+$/, f)); // a v2 quiz that names its questions is checked by the tests below
   }
 });
 

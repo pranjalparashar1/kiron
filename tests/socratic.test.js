@@ -24,10 +24,11 @@ test("a v2 quiz from an AI reply keeps its probes, devil's advocate, difficulty,
   assert.match(getQ(quiz, "dur-2").q.options[0], /\\\(-7/);
 });
 
-test("every quiz in the repo still reads, and is not Socratic", () => {
+test("every quiz in the repo still reads, and only a format v2 quiz is Socratic", () => {
   for (const f of JSON.parse(read("quizzes.json")).quizzes) {
-    const quiz = validateQuiz(JSON.parse(read(f))).quiz;
-    assert.ok(quiz, f); assert.equal(quiz.socratic, undefined, f);
+    const raw = JSON.parse(read(f)), quiz = validateQuiz(raw).quiz;
+    assert.ok(quiz, f);
+    if (raw.version === 2) assert.ok(quiz.socratic, f); else assert.equal(quiz.socratic, undefined, f);
   }
 });
 

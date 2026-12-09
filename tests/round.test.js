@@ -2,12 +2,13 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { load, read } = require("./load.js");
+const { load, read, mod } = require("./load.js");
+const { getQ } = mod("store");
 
 const SB = load().SB;
 const fresh = () => ({ st: {}, a: {}, h: {}, n: {} });
 const quizOf = f => SB.validateQuiz(JSON.parse(read(f))).quiz;
-const qOf = (quiz, id) => { const [, si, qi] = id.match(/^s(\d+)q(\d+)$/); return quiz.sections[+si].questions[+qi]; };
+const qOf = (quiz, id) => getQ(quiz, id).q; // place-ids (s0q1) and a question's own id (format v2) alike
 const isNum = q => q.type === "number" || (q.tags || []).includes("calc");
 
 for (const f of JSON.parse(read("quizzes.json")).quizzes) {
